@@ -1,0 +1,31 @@
+Build a complete browser game as a single self-contained index.html file and commit it to this repo. It's a fun classroom game for my ESCE business-school class "Social Media & LinkedIn" (French BA2 students, English-track course, so all game text in simple English). They just finished their organic social media work; this game teaches PAID social media best practices through gameplay, and it's mostly for fun.
+
+CONCEPT: "Paid Social Runner" - a side-scrolling runner set in a DYSTOPIAN, chaotic social-media world. Dark, glitchy, neon-drenched vibe: a confused endless feed scrolling by, surveillance eyes, pop-up ads, fake engagement bots, glitch effects, broken like-buttons raining down. Populate it with PARODY brand logos/mascots (not real trademarks): e.g. FaceSpace, InstaGrift, TokTik, X-it, LinkdIn, YouCube, SnapCat, BotNet Cloud. Make them funny.
+
+GAMEPLAY: the player character auto-runs through the feed. The player jumps (space / up arrow / tap on mobile) to COLLECT good paid-social practices and DODGE bad ones. Goal: survive to the finish line at the end of the level.
+
+Collect items (each worth points; when collected, briefly show a one-line explanation):
+- Clear CTA button
+- A/B testing
+- Lookalike audience
+- Retargeting pixel
+- Set a budget cap
+- Mobile-first creative
+- UTM tracking
+- Audience segmentation
+- Frequency cap
+- Strong hook in the first 3 seconds
+
+Dodge items (hitting one costs a life and shows a one-line "why it's bad"):
+- Buying followers
+- Boosting every post blindly
+- Clickbait creative
+- No conversion tracking
+- Targeting "everyone"
+- Ignoring comments
+- Engagement pods
+- Running one ad forever (ad fatigue)
+
+Mechanics: 3 lives, score counter, speed gradually increases, finish line = win screen listing all the tips collected; game-over screen with a retry button. Controls: keyboard AND tap on mobile; fully responsive so students can play on their phones. Everything inline (emoji, CSS, canvas - no external images, no CDN) so it works offline as one file. Start screen with a 3-line how-to-play and the learning goal in one sentence, styled like a glitchy login screen to the dystopian network.
+
+Make it genuinely fun and polished: smooth scrolling, parallax feed background, quick restarts. On the win and game-over screens, show a summary card of every best practice collected and every bad practice hit, so it doubles as a revision sheet for the class. When done, commit the file to the repo.
