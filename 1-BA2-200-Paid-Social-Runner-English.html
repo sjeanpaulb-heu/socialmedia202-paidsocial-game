@@ -168,7 +168,7 @@ ol.how li{margin:3px 0}
     <p class="sys" style="color:var(--cyan);letter-spacing:3px">THE FEED MAZE</p>
     <p class="tag">Welcome back, product. Sorry, <u>user</u>.</p>
     <div class="fields">
-      <div class="field"><span>USER_ID</span><span>junior_marketer_042</span></div>
+      <div class="field"><label for="playerName">DISPLAY NAME</label><input id="playerName" type="text" placeholder="junior_marketer_042" maxlength="40" autocomplete="off" style="min-width:0;max-width:65%;font:inherit;color:inherit;background:transparent;border:1px solid #245269;border-radius:5px;padding:5px 7px"></div>
       <div class="field"><span>PASSWORD</span><span>●●●●●●●● <i class="caret"></i></span></div>
     </div>
     <ol class="how">
@@ -731,7 +731,7 @@ function drawGround(){
   ctx.font='8.5px '+MONO; ctx.textAlign='left'; ctx.textBaseline='middle';
   ctx.fillStyle=(t%1<.5)?'#ff3b6b':'rgba(255,59,107,.25)'; ctx.fillText('●',8,groundY+18);
   ctx.fillStyle='rgba(233,230,255,.55)';
-  ctx.fillText('REC  user_042  mood: confused  attention: '+(8-Math.min(7,dist/LEVEL*7)).toFixed(1)+'s  ad_value: €0.03',20,groundY+18,VW-28);
+  ctx.fillText('REC  '+($('playerName').value.trim()||'user_042')+'  mood: confused  attention: '+(8-Math.min(7,dist/LEVEL*7)).toFixed(1)+'s  ad_value: €0.03',20,groundY+18,VW-28);
 }
 function drawFinish(){
   if(state==='menu') return;
@@ -828,7 +828,8 @@ function showEnd(win){
   $('endSys').innerHTML='<span class="rec">●</span> THE FEED™ · '+(win?'campaign status: APPROVED':'account status: SUSPENDED');
   var title=win?'CAMPAIGN LAUNCHED':'BUDGET BURNED';
   var et=$('endTitle'); et.textContent=title; et.setAttribute('data-text',title);
-  $('endTag').textContent=win?'You escaped the feed and launched your simulated campaign.':"The algorithm ate your budget. Review the red items and try again.";
+  var displayName=$('playerName').value.trim();
+  $('endTag').textContent=(displayName?displayName+' · ':'')+(win?'You escaped the feed and launched your simulated campaign.':"The algorithm ate your budget. Review the red items and try again.");
   $('endScore').innerHTML='<span>Score <b>'+sc+'</b>'+(isBest?' ★ new personal best!':'')+'</span><span>Best <b>'+best+'</b></span><span>Lives <b>'+
     Math.max(0,lives)+'/3</b></span><span>Rank <b>'+rank+'</b></span>';
   $('retryBtn').textContent=win?'↻ PLAY AGAIN FROM THE START':'↻ RETRY (ZONE '+zone+(detour?' DETOUR':'')+')';
@@ -879,7 +880,7 @@ function action(fromKey){
 window.addEventListener('keydown',function(e){
   var k=e.code||e.key;
   if(k==='Space'||k==='ArrowUp'||k==='KeyW'||k===' '||k==='Enter'){
-    if(e.target&&e.target.id==='mute') return;
+    if(e.target&&(e.target.id==='mute'||e.target.id==='playerName')) return;
     e.preventDefault(); if(e.repeat) return;
     if(k==='Enter'&&state==='play') return;
     action(true);
