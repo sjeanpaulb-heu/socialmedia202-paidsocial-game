@@ -177,7 +177,7 @@ ol.how li{margin:3px 0}
       <li>Repeat pickups are worth only 20 points. Aim for practices you have not collected yet.</li>
       <li>You have 3 lives ❤️❤️❤️. Expect six zones, strategy crossroads and definition checks. Allow about 20–30 minutes. To launch, collect every best practice and answer every definition correctly.</li>
     </ol>
-    <p class="goal"><b>Goal:</b> escape the Feed Maze and launch your simulated campaign. This is an in-class exercise. There is nothing to submit.</p>
+    <p class="goal"><b>Goal:</b> escape the Feed Maze and launch your simulated campaign. On the “Campaign Launched” screen, click “Export results”.</p>
     <section class="classAgenda" aria-labelledby="classAgendaTitle"><h2 id="classAgendaTitle">Today's class · 14 December</h2><ol><li>Play The Feed Maze in English. Collect good practices, answer the definition checks, and choose a route at each crossroads.</li><li>Wrap up: name one choice you made in the game and one thing you would apply to your own campaign.</li></ol></section>
     <button id="startBtn" class="btn">▶ START RUN</button>
     <div class="ticker"><span>Sponsored by our fictional platforms: FaceSpace · InstaGrift · TokTik · X-it · LinkdIn · YouCube · SnapCat · BotNet Cloud</span></div>
@@ -228,6 +228,8 @@ ol.how li{margin:3px 0}
     <p class="tag" id="endTag"></p>
     <div class="scoreline" id="endScore"></div>
     <button id="retryBtn" class="btn">↻ RETRY</button>
+    <button id="exportBtn" type="button" class="btn" hidden style="margin:12px 0">↓ Export results</button>
+    <p id="exportStatus" class="fine" role="status" hidden></p>
     <div class="sheet" id="sheet"></div>
   </div>
 </section>
@@ -816,6 +818,7 @@ function li(it,cls,count){
 }
 function showEnd(win){
   state=win?'win':'over'; endShownAt=performance.now();
+  $('exportBtn').hidden=!win; $('exportBtn').style.display=win?'block':'none'; $('exportStatus').hidden=true;
   var sc=Math.floor(score), isBest=sc>best;
   if(isBest){best=sc; try{localStorage.setItem('psr_ba200_en_best',String(best));}catch(e){}}
   var nG=0,nB=0,totalG=0,totalB=0,id;
@@ -845,6 +848,26 @@ function showEnd(win){
   $('sheet').innerHTML=h;
   hud.classList.remove('on'); endScr.classList.add('on'); endScr.scrollTop=0;
 }
+
+$('exportBtn').addEventListener('click',function(){
+  if(state!=='win'||!masteryDone()) return;
+  var report=[
+    'THE FEED MAZE | BA2-200 ENGLISH TRACK',
+    'In-class exercise | 14 December 2026',
+    'Result: CAMPAIGN LAUNCHED',
+    'Definitions answered correctly: '+Object.keys(quizOK).length+'/'+QUIZ.length,
+    'Best practices collected: '+Object.keys(gotG).length+'/'+GOOD.length,
+    'Final score: '+Math.floor(score),
+    'Lives remaining: '+Math.max(0,lives)+'/3',
+    '', 'This is a local game export, not a grade.'
+  ].join('\r\n');
+  var link=document.createElement('a'),url=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));
+  link.href=url; link.download='BA2-200-Feed-Maze-Results.txt';
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},60000);
+  $('exportStatus').hidden=false;
+  $('exportStatus').textContent='If the download does not start, take a screenshot of this completion screen.';
+});
 
 /* ================= INPUT ================= */
 function action(fromKey){
